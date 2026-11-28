@@ -67,6 +67,7 @@
 - [x] making a delete operation a modal
 - [x] every form-submit with `submitWithToken()` refreshes the access token. this is because `submitWithToken` calls `invalidateAll()` which makes the `+layout.server.ts` re-run. this re-fresh is often unnecessary as the `getLatestToken()` function already re-freshes the access token as needed. this unnecessary re-fresh is bad for performance as it triggers a backend api call. find a way to prevent it from happening (found a way, not using form actions anymore)
 - [x] define litepicker once
+- [ ] allow residents to reset password while logged in
 - [ ] date modal is inaccessible if error banner is there
 - [ ] it seems like updating a resident twice-in-a-row doesn't work. it only works if you close the edit modal and open it again
 - [ ] make `form` a component (used in create/edit modals as well as login/resetpassword)

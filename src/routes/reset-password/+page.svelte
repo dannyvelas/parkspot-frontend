@@ -21,10 +21,11 @@
 		const formData = new FormData(event.currentTarget);
 		const formObject = Object.fromEntries(formData.entries());
 
-		const putRes = await new Request(messageDecoder)
-			.setAccessToken(data.accessToken)
-			.put(`api/user/password`, formObject);
-		if (!isOk(putRes)) {
+		const postRes = await new Request(messageDecoder).post(`api/password-reset`, {
+			token: data.resetToken,
+			newPassword: formObject.password
+		});
+		if (!isOk(postRes)) {
 			updateBanner(
 				true,
 				'Error: it seems like this link has expired. Please go back to the forgot password' +
