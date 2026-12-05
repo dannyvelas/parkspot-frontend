@@ -34,7 +34,9 @@
 	{#snippet header()}
 		<div class="text-xs font-bold">{fullName}</div>
 		<div class="text-xs text-gray-500">
-			{monthDayYearDate(visitor.accessStart)} - {monthDayYearDate(visitor.accessEnd)}
+			{monthDayYearDate(visitor.accessStart)} - {visitor.accessEnd
+				? monthDayYearDate(visitor.accessEnd)
+				: 'Forever'}
 		</div>
 	{/snippet}
 	{#snippet bottomContent()}
