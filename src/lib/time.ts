@@ -28,7 +28,3 @@ export const getEndOfTomorrow = () => {
   tempDate.setHours(23, 59, 59, 0);
   return tempDate;
 };
-
-export const getEndOfTime = () => {
-  return new Date(Date.UTC(9999, 11, 31, 23, 59, 59));
-};
