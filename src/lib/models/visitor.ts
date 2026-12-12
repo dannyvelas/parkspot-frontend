@@ -7,7 +7,7 @@ export type Visitor = {
   lastName: string;
   relationship: string;
   accessStart: Date;
-  accessEnd: Date;
+  accessEnd: Date | null;
 };
 
 export const visitorDecoder: decoders.Decoder<Visitor> = decoders.object({
@@ -17,5 +17,5 @@ export const visitorDecoder: decoders.Decoder<Visitor> = decoders.object({
   lastName: decoders.string,
   relationship: decoders.string,
   accessStart: decoders.iso8601,
-  accessEnd: decoders.iso8601,
+  accessEnd: decoders.nullable(decoders.iso8601),
 });

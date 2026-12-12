@@ -17,15 +17,6 @@
 		<p>{form.error}</p>
 	</div>
 {/if}
-<div
-	class="mx-auto my-4 flex max-w-prose flex-row items-center justify-center gap-2 rounded bg-gray-200 p-2"
->
-	<iconify-icon icon="ph:info-light"></iconify-icon>
-	<p>
-		Need information about usernames in Las Vistas?
-		<a href="https://park-spot.co/info-for-residents/" class="underline"> Click here! </a>
-	</p>
-</div>
 <form method="POST" class="mx-auto flex w-64 flex-col gap-4" use:enhance>
 	<input required class="rounded border p-2" name="id" type="username" placeholder="Username" />
 	<Password name="password" placeholder="Password" />

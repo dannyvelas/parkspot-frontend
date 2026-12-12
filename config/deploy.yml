@@ -30,7 +30,3 @@ ssh:
   keys:
     - ~/.ssh/id_ed25519_parkspot-kamal
   keys_only: true
-
-env:
-  secret:
-    - TOKEN_REFRESHSECRET

@@ -1,17 +1,18 @@
 import type { Actions } from "./$types";
 import { sessionDecoder } from "$lib/auth";
-import { newRefresh } from "$lib/server/auth";
 import { fail } from "@sveltejs/kit";
 import { isOk } from "$lib/functional";
 import { Request } from "$lib/api";
 import { PUBLIC_ENV, PUBLIC_COOKIEDOMAIN } from "$env/static/public";
+import { parse } from "cookie";
 
 export const actions: Actions = {
   default: async (event) => {
     const formData = await event.request.formData();
     const formObject = Object.fromEntries(formData.entries());
 
-    const result = await new Request(sessionDecoder).post("api/login", formObject);
+    const loginRequest = new Request(sessionDecoder);
+    const result = await loginRequest.post("api/login", formObject);
     if (!isOk(result)) {
       let error = "Unhandled error. Please notify the administration or try again later.";
       if (result.message.includes("Unauthorized")) {
@@ -24,14 +25,16 @@ export const actions: Actions = {
       return fail(400, { error });
     }
 
-    // TODO: get refresh token from server and forward it, instead of creating our own
-    const refreshToken = await newRefresh(result.data.user);
-    event.cookies.set("refresh", refreshToken, {
-      sameSite: "strict",
-      secure: PUBLIC_ENV == "prod",
-      domain: PUBLIC_COOKIEDOMAIN,
-      path: "/",
-    });
+    const refreshCookie = loginRequest.getSetCookies().find((c) => c.startsWith("refresh="));
+    const refreshValue = refreshCookie && parse(refreshCookie).refresh;
+    if (refreshValue) {
+      event.cookies.set("refresh", refreshValue, {
+        sameSite: "strict",
+        secure: PUBLIC_ENV == "prod",
+        domain: PUBLIC_COOKIEDOMAIN,
+        path: "/",
+      });
+    }
 
     return { user: result.data.user, accessToken: result.data.accessToken };
     // success causes sveltekit to run invalidateAll() which causes +layout.server.ts to re-run

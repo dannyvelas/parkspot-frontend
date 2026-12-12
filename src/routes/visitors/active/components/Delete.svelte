@@ -41,7 +41,9 @@
 				<td class="font-bold">Access Start</td><td>{monthDayYearDate(item.accessStart)}</td>
 			</tr>
 			<tr>
-				<td class="font-bold">Access End</td><td>{monthDayYearDate(item.accessEnd)}</td>
+				<td class="font-bold">Access End</td><td
+					>{item.accessEnd ? monthDayYearDate(item.accessEnd) : 'Forever'}</td
+				>
 			</tr>
 		</tbody>
 	</table>
