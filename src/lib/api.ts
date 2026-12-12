@@ -21,6 +21,7 @@ export class Request<Req, Res> {
   private path!: string;
   private body?: Req;
   private fetchFn = fetch;
+  private lastResponse?: Response;
 
   constructor(decoder?: Decoder<Res>) {
     this.decoder = decoder;
@@ -45,6 +46,10 @@ export class Request<Req, Res> {
   setFetchFn(fetchFn: (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>) {
     this.fetchFn = fetchFn;
     return this;
+  }
+
+  getSetCookies(): string[] {
+    return this.lastResponse?.headers.getSetCookie() ?? [];
   }
 
   async get(path: string) {
@@ -108,6 +113,7 @@ export class Request<Req, Res> {
       return newErr(fullError);
     }
 
+    this.lastResponse = response;
     return newOk(response);
   }
 
