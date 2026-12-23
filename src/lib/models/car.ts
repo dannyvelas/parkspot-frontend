@@ -7,7 +7,6 @@ export type Car = {
   color: string;
   make: string;
   model: string;
-  amtParkingDaysUsed: number;
 };
 
 export const carDecoder: decoders.Decoder<Car> = decoders.object({
@@ -17,5 +16,4 @@ export const carDecoder: decoders.Decoder<Car> = decoders.object({
   color: decoders.string,
   make: decoders.string,
   model: decoders.string,
-  amtParkingDaysUsed: decoders.number,
 });
