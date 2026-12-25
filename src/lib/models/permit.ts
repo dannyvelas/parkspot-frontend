@@ -3,7 +3,6 @@ import * as decoders from "decoders";
 export type Permit = {
   id: number;
   residentID: string;
-  carID: string;
   licensePlate: string;
   color: string;
   make: string;
@@ -18,7 +17,6 @@ export type Permit = {
 export const permitDecoder: decoders.Decoder<Permit> = decoders.object({
   id: decoders.number,
   residentID: decoders.string,
-  carID: decoders.string,
   licensePlate: decoders.string,
   color: decoders.string,
   make: decoders.string,
