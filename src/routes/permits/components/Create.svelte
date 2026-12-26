@@ -20,6 +20,7 @@
 	let isException = $state(false);
 	let residentCars: Car[] = $state([]);
 	let residentID = $state(user.role === 'resident' ? user.id : '');
+	let isSubmitting = $state(false);
 
 	// init
 	if (user.role === 'resident') {
@@ -44,25 +45,33 @@
 		event: SubmitEvent & { currentTarget: EventTarget & HTMLFormElement }
 	) {
 		event.preventDefault();
-
-		const formData = new FormData(event.currentTarget);
-		if (carSelection !== 'newCar') {
-			formData.set('carID', carSelection);
-		}
-		formData.set('startDate', getStartDate().toISOString());
-		formData.set('endDate', getEndDate().toISOString());
-
-		const formObject = Object.fromEntries(formData.entries());
-		const result = await new Request(permitDecoder)
-			.setAccessToken(await getLatestToken())
-			.post('api/permit', formObject);
-		if (!isOk(result)) {
-			updateBanner(true, result.message);
+		if (isSubmitting) {
 			return;
 		}
+		isSubmitting = true;
 
-		clearBanner();
-		onCreated(result.data);
+		try {
+			const formData = new FormData(event.currentTarget);
+			if (carSelection !== 'newCar') {
+				formData.set('carID', carSelection);
+			}
+			formData.set('startDate', getStartDate().toISOString());
+			formData.set('endDate', getEndDate().toISOString());
+
+			const formObject = Object.fromEntries(formData.entries());
+			const result = await new Request(permitDecoder)
+				.setAccessToken(await getLatestToken())
+				.post('api/permit', formObject);
+			if (!isOk(result)) {
+				updateBanner(true, result.message);
+				return;
+			}
+
+			clearBanner();
+			onCreated(result.data);
+		} finally {
+			isSubmitting = false;
+		}
 	}
 
 	async function safeSeedResidentCars() {
@@ -121,7 +130,11 @@
 			></textarea>
 		{/if}
 	{/if}
-	<button type="submit" class="rounded border bg-green-400 px-4 py-1 text-center text-white">
-		Create Permit
+	<button
+		type="submit"
+		disabled={isSubmitting}
+		class="rounded border bg-green-400 px-4 py-1 text-center text-white disabled:opacity-50"
+	>
+		{isSubmitting ? 'Creating…' : 'Create Permit'}
 	</button>
 </form>
